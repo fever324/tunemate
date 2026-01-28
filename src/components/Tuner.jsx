@@ -35,13 +35,13 @@ function Tuner() {
   const playReferenceTone = useCallback((freq, stringIndex) => {
     const audioEngine = getAudioEngine();
     audioEngine.init();
-    
+
     setPlayingString(stringIndex);
-    
+
     const currentTime = audioEngine.audioContext.currentTime;
     const duration = instrument === 'bass' ? 2.5 : instrument === 'ukulele' ? 1.5 : 2.0;
     audioEngine.playString(freq, currentTime, duration);
-    
+
     setTimeout(() => {
       setPlayingString(null);
     }, duration * 1000);

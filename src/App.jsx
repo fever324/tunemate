@@ -1,5 +1,5 @@
 import { useState, useMemo } from 'react';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { HashRouter, Routes, Route } from 'react-router-dom';
 import ChordSelector from './components/ChordSelector';
 import ChordDiagram from './components/ChordDiagram';
 import PianoDiagram from './components/PianoDiagram';
@@ -123,7 +123,7 @@ function SequencerPage() {
 
 function App() {
   return (
-    <BrowserRouter>
+    <HashRouter>
       <div className="app">
         <header className="app-header">
           <h1>🎸 TuneMate</h1>
@@ -137,7 +137,7 @@ function App() {
           <Route path="/tuner" element={<TunerPage />} />
         </Routes>
       </div>
-    </BrowserRouter>
+    </HashRouter>
   );
 }
 
