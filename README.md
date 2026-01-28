@@ -29,7 +29,7 @@ Your complete musical companion app for learning and practicing music.
 
 ## Live Demo
 
-🔗 [https://YOUR_USERNAME.github.io/tunemate](https://YOUR_USERNAME.github.io/tunemate)
+🔗 [https://fever324.github.io/tunemate](https://fever324.github.io/tunemate)
 
 ## Tech Stack
 
