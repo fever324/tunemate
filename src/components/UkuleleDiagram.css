@@ -1,0 +1,218 @@
+.ukulele-diagram-container {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.ukulele-diagram-container.empty {
+  justify-content: center;
+  min-height: 400px;
+}
+
+.ukulele-diagram-container .empty-state {
+  text-align: center;
+  color: #a8b2d1;
+}
+
+.ukulele-icon {
+  font-size: 4rem;
+  margin-bottom: 16px;
+  opacity: 0.5;
+}
+
+.ukulele-diagram-container .empty-state p {
+  font-size: 1.2rem;
+}
+
+.ukulele-diagram-container .chord-name {
+  color: #fff;
+  font-size: 1.8rem;
+  margin-bottom: 16px;
+  text-align: center;
+  font-weight: 700;
+  background: linear-gradient(90deg, #FF9800, #FFC107);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.ukulele-diagram-container .diagram-wrapper {
+  background: linear-gradient(145deg, #1f2940, #0f1629);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.ukulele-svg {
+  width: 180px;
+  height: 300px;
+}
+
+.ukulele-diagram-container .fret-number {
+  fill: #ffd700;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.ukulele-diagram-container .string-name {
+  fill: #D4A574;
+  font-size: 12px;
+  text-anchor: middle;
+  font-weight: 500;
+}
+
+.ukulele-diagram-container .muted-marker {
+  fill: #ef5350;
+  font-size: 14px;
+  text-anchor: middle;
+  font-weight: bold;
+}
+
+.ukulele-diagram-container .finger-dot {
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+  transition: all 0.2s ease;
+}
+
+.ukulele-diagram-container .finger-number {
+  fill: #fff;
+  font-size: 12px;
+  font-weight: bold;
+  text-anchor: middle;
+}
+
+.ukulele-diagram-container .finger-legend {
+  width: 100%;
+  margin-top: 12px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(168, 178, 209, 0.2);
+}
+
+.ukulele-diagram-container .finger-legend h4 {
+  color: #a8b2d1;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+}
+
+.ukulele-diagram-container .legend-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+}
+
+.ukulele-diagram-container .legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ukulele-diagram-container .legend-dot {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-weight: bold;
+  font-size: 12px;
+}
+
+.ukulele-diagram-container .legend-name {
+  color: #e6e9f0;
+  font-size: 0.9rem;
+}
+
+.ukulele-tips {
+  width: 100%;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(168, 178, 209, 0.2);
+}
+
+.ukulele-tips h4 {
+  color: #a8b2d1;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+}
+
+.ukulele-tips ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.ukulele-tips li {
+  color: #c9d1e3;
+  font-size: 0.9rem;
+  padding: 6px 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ukulele-tips .tip-icon {
+  width: 20px;
+  text-align: center;
+  color: #ef5350;
+  font-weight: bold;
+}
+
+.ukulele-tips .tip-icon.open {
+  color: #4CAF50;
+}
+
+.ukulele-tips .tip-icon.barre {
+  color: #4CAF50;
+}
+
+.ukulele-tips .tip-icon.tune {
+  color: #FFC107;
+}
+
+.ukulele-diagram-container .clickable-string {
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.ukulele-diagram-container .clickable-finger {
+  cursor: pointer;
+}
+
+.ukulele-diagram-container .clickable-finger .finger-dot {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.ukulele-diagram-container .clickable-finger:hover .finger-dot {
+  filter: drop-shadow(0 2px 8px rgba(255, 255, 255, 0.4)) brightness(1.2);
+  transform: scale(1.15);
+}
+
+.ukulele-diagram-container .clickable-finger:active .finger-dot {
+  transform: scale(0.95);
+}
+
+.ukulele-diagram-container .click-area {
+  cursor: pointer;
+}
+
+.ukulele-diagram-container .click-area:hover + circle,
+.ukulele-diagram-container .clickable-string:hover {
+  filter: drop-shadow(0 0 8px rgba(255, 193, 7, 0.6));
+}
+
+.ukulele-diagram-container .click-hint {
+  color: #6b7a99;
+  font-size: 0.8rem;
+  margin-bottom: 12px;
+  text-align: center;
+}

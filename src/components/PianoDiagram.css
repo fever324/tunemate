@@ -1,0 +1,220 @@
+.piano-diagram-container {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.piano-diagram-container.empty {
+  justify-content: center;
+  min-height: 400px;
+}
+
+.piano-diagram-container .empty-state {
+  text-align: center;
+  color: #a8b2d1;
+}
+
+.piano-icon {
+  font-size: 4rem;
+  margin-bottom: 16px;
+  opacity: 0.5;
+}
+
+.piano-diagram-container .empty-state p {
+  font-size: 1.2rem;
+}
+
+.piano-diagram-container .chord-name {
+  color: #fff;
+  font-size: 1.8rem;
+  margin-bottom: 16px;
+  text-align: center;
+  font-weight: 700;
+  background: linear-gradient(90deg, #4a90e2, #64b5f6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.piano-wrapper {
+  background: linear-gradient(145deg, #1f2940, #0f1629);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 20px;
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+.piano-svg {
+  width: 100%;
+  min-width: 400px;
+  height: auto;
+}
+
+.white-key {
+  fill: linear-gradient(180deg, #ffffff 0%, #e8e8e8 100%);
+  fill: #f8f8f8;
+  stroke: #333;
+  stroke-width: 1;
+  transition: all 0.15s ease;
+}
+
+.white-key:hover {
+  fill: #e0e0e0;
+}
+
+.white-key.active {
+  fill: #4CAF50;
+  stroke: #2E7D32;
+}
+
+.black-key {
+  fill: #1a1a2e;
+  stroke: #000;
+  stroke-width: 1;
+  transition: all 0.15s ease;
+}
+
+.black-key:hover {
+  fill: #2d3a5a;
+}
+
+.black-key.active {
+  fill: #2196F3;
+  stroke: #1565C0;
+}
+
+.key-marker {
+  fill: #fff;
+  opacity: 0.9;
+}
+
+.black-marker {
+  fill: #fff;
+}
+
+.key-label {
+  fill: #a8b2d1;
+  font-size: 12px;
+  text-anchor: middle;
+  font-weight: 500;
+}
+
+.octave-num {
+  font-size: 9px;
+  fill: #6b7a99;
+}
+
+.notes-display {
+  width: 100%;
+  margin-top: 12px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(168, 178, 209, 0.2);
+}
+
+.notes-display h4 {
+  color: #a8b2d1;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+}
+
+.notes-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+
+.note-badge {
+  background: linear-gradient(145deg, #2d3a5a, #1f2940);
+  color: #64b5f6;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  border: 1px solid rgba(100, 181, 246, 0.3);
+}
+
+.piano-tips {
+  width: 100%;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(168, 178, 209, 0.2);
+}
+
+.piano-tips h4 {
+  color: #a8b2d1;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+}
+
+.piano-tips ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.piano-tips li {
+  color: #c9d1e3;
+  font-size: 0.9rem;
+  padding: 6px 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.piano-tips .tip-icon {
+  width: 20px;
+  text-align: center;
+  color: #4CAF50;
+}
+
+.clickable-key {
+  cursor: pointer;
+}
+
+.clickable-key:hover .white-key:not(.active) {
+  fill: #d0d0d0;
+}
+
+.clickable-key:hover .black-key:not(.active) {
+  fill: #3d4a6a;
+}
+
+.clickable-key:active .white-key {
+  fill: #b0b0b0;
+}
+
+.clickable-key:active .black-key {
+  fill: #4d5a7a;
+}
+
+.click-hint {
+  color: #6b7a99;
+  font-size: 0.8rem;
+  margin-bottom: 12px;
+  text-align: center;
+}
+
+.clickable-badge {
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.clickable-badge:hover {
+  background: linear-gradient(145deg, #3d4a6a, #2f3950);
+  border-color: rgba(100, 181, 246, 0.6);
+  transform: translateY(-2px);
+}
+
+.clickable-badge:active {
+  transform: translateY(0);
+}

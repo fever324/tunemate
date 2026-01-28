@@ -1,0 +1,214 @@
+.chord-diagram-container {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.chord-diagram-container.empty {
+  justify-content: center;
+  min-height: 400px;
+}
+
+.empty-state {
+  text-align: center;
+  color: #a8b2d1;
+}
+
+.guitar-icon {
+  font-size: 4rem;
+  margin-bottom: 16px;
+  opacity: 0.5;
+}
+
+.empty-state p {
+  font-size: 1.2rem;
+}
+
+.chord-name {
+  color: #fff;
+  font-size: 1.8rem;
+  margin-bottom: 16px;
+  text-align: center;
+  font-weight: 700;
+  background: linear-gradient(90deg, #4a90e2, #64b5f6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.diagram-wrapper {
+  background: linear-gradient(145deg, #1f2940, #0f1629);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.chord-svg {
+  width: 220px;
+  height: 300px;
+}
+
+.fret-number {
+  fill: #ffd700;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.string-name {
+  fill: #a8b2d1;
+  font-size: 12px;
+  text-anchor: middle;
+  font-weight: 500;
+}
+
+.muted-marker {
+  fill: #ef5350;
+  font-size: 14px;
+  text-anchor: middle;
+  font-weight: bold;
+}
+
+.finger-dot {
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+  transition: all 0.2s ease;
+}
+
+.finger-number {
+  fill: #fff;
+  font-size: 12px;
+  font-weight: bold;
+  text-anchor: middle;
+}
+
+.finger-legend {
+  width: 100%;
+  margin-top: 12px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(168, 178, 209, 0.2);
+}
+
+.finger-legend h4 {
+  color: #a8b2d1;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+}
+
+.legend-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend-dot {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-weight: bold;
+  font-size: 12px;
+}
+
+.legend-name {
+  color: #e6e9f0;
+  font-size: 0.9rem;
+}
+
+.chord-tips {
+  width: 100%;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(168, 178, 209, 0.2);
+}
+
+.chord-tips h4 {
+  color: #a8b2d1;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+}
+
+.chord-tips ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.chord-tips li {
+  color: #c9d1e3;
+  font-size: 0.9rem;
+  padding: 6px 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tip-icon {
+  width: 20px;
+  text-align: center;
+  color: #ef5350;
+  font-weight: bold;
+}
+
+.tip-icon.open {
+  color: #4CAF50;
+}
+
+.tip-icon.barre {
+  color: #4CAF50;
+}
+
+.clickable-string {
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.clickable-finger {
+  cursor: pointer;
+}
+
+.clickable-finger .finger-dot {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.clickable-finger:hover .finger-dot {
+  filter: drop-shadow(0 2px 8px rgba(255, 255, 255, 0.4)) brightness(1.2);
+  transform: scale(1.15);
+}
+
+.clickable-finger:active .finger-dot {
+  transform: scale(0.95);
+}
+
+.click-area {
+  cursor: pointer;
+}
+
+.click-area:hover + circle,
+.clickable-string:hover {
+  filter: drop-shadow(0 0 8px rgba(76, 175, 80, 0.6));
+}
+
+.click-hint {
+  color: #6b7a99;
+  font-size: 0.8rem;
+  margin-bottom: 12px;
+  text-align: center;
+}

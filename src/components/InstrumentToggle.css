@@ -1,0 +1,42 @@
+.instrument-toggle {
+  display: flex;
+  gap: 8px;
+  padding: 8px;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 12px;
+}
+
+.toggle-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  background: linear-gradient(145deg, #2d3a5a, #1f2940);
+  color: #a8b2d1;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.toggle-btn:hover {
+  background: linear-gradient(145deg, #3d4a6a, #2f3950);
+  color: #e6e9f0;
+}
+
+.toggle-btn.active {
+  background: linear-gradient(145deg, #4a90e2, #357abd);
+  border-color: #64b5f6;
+  color: #fff;
+  box-shadow: 0 0 15px rgba(74, 144, 226, 0.3);
+}
+
+.toggle-icon {
+  font-size: 1.2rem;
+}
+
+.toggle-label {
+  font-weight: 600;
+}
