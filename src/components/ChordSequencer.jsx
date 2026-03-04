@@ -317,8 +317,11 @@ function ChordSequencer() {
     setIsFetchingSong(true);
     setSongError('');
     try {
+      const baseUrl = import.meta.env.DEV
+        ? '/api/chords'
+        : 'https://chord-generator-api.onrender.com/chords';
       const res = await fetch(
-        `/api/chords?song_name=${encodeURIComponent(trimmed)}`
+        `${baseUrl}?song_name=${encodeURIComponent(trimmed)}`
       );
       if (!res.ok) throw new Error(`API returned ${res.status}`);
       const data = await res.json();
