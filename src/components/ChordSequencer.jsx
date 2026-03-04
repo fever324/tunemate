@@ -317,7 +317,8 @@ function ChordSequencer() {
     setIsFetchingSong(true);
     setSongError('');
     try {
-      const baseUrl = import.meta.env.DEV
+      const isDev = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+      const baseUrl = isDev
         ? '/api/chords'
         : 'https://chord-generator-api.onrender.com/chords';
       const res = await fetch(
