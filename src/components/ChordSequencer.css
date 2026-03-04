@@ -491,6 +491,66 @@
   font-weight: normal;
 }
 
+/* Song search */
+.song-search {
+  margin-bottom: 20px;
+  padding: 12px;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 10px;
+}
+
+.song-search-input-group {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.song-search-input {
+  flex: 1;
+  padding: 10px 16px;
+  border: 2px solid #2d3a5a;
+  border-radius: 8px;
+  background: #1a1a2e;
+  color: #fff;
+  font-size: 0.9rem;
+  transition: border-color 0.2s ease;
+}
+
+.song-search-input:focus {
+  outline: none;
+  border-color: #4CAF50;
+}
+
+.song-search-input::placeholder {
+  color: #6b7a99;
+}
+
+.song-search-input:disabled {
+  opacity: 0.6;
+}
+
+.song-search-btn {
+  background: linear-gradient(145deg, #FF9800, #F57C00);
+  color: white;
+  white-space: nowrap;
+}
+
+.song-search-btn:hover:not(:disabled) {
+  background: linear-gradient(145deg, #FFa820, #FF8C10);
+  transform: translateY(-1px);
+}
+
+.song-search-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.song-search-error {
+  margin-top: 8px;
+  color: #ef5350;
+  font-size: 0.8rem;
+}
+
 /* Multi-track styles */
 .tracks-container {
   display: flex;

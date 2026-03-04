@@ -304,8 +304,58 @@ function ChordSequencer() {
   const [loop, setLoop] = useState(false);
   const [repeats, setRepeats] = useState(4);
   const [repeatsInput, setRepeatsInput] = useState('4');
+  const [songName, setSongName] = useState('');
+  const [isFetchingSong, setIsFetchingSong] = useState(false);
+  const [songError, setSongError] = useState('');
   const playIntervalRef = useRef(null);
   const nextTrackIdRef = useRef(2);
+
+  const fetchSongChords = useCallback(async () => {
+    const trimmed = songName.trim();
+    if (!trimmed) return;
+
+    setIsFetchingSong(true);
+    setSongError('');
+    try {
+      const res = await fetch(
+        `/api/chords?song_name=${encodeURIComponent(trimmed)}`
+      );
+      if (!res.ok) throw new Error(`API returned ${res.status}`);
+      const data = await res.json();
+      const chords = data.Chords;
+      if (!Array.isArray(chords) || chords.length === 0) {
+        setSongError('No chords found for this song.');
+        return;
+      }
+
+      // Populate the first track with the returned chords
+      setTracks(prev => {
+        const newTracks = [...prev];
+        const firstTrack = newTracks[0];
+        const instrument = firstTrack.instrument;
+        const allChords = getChordsByInstrument(instrument);
+
+        const newSequence = chords.map((chordKey, i) => ({
+          id: i + 1,
+          chordKey: allChords[chordKey] ? chordKey : null,
+        }));
+
+        const unmatched = chords.filter(c => !allChords[c]);
+
+        newTracks[0] = { ...firstTrack, sequence: newSequence };
+
+        if (unmatched.length > 0) {
+          setSongError(`Some chords not found for ${instrument}: ${unmatched.join(', ')}`);
+        }
+
+        return newTracks;
+      });
+    } catch (err) {
+      setSongError(err.message || 'Failed to fetch chords.');
+    } finally {
+      setIsFetchingSong(false);
+    }
+  }, [songName]);
 
   const playChordForTrack = useCallback((track, chordKey) => {
     if (!chordKey || track.muted) return;
@@ -498,6 +548,30 @@ function ChordSequencer() {
         <button className="control-btn clear-btn" onClick={clearAll}>
           🗑 Clear All
         </button>
+      </div>
+
+      <div className="song-search">
+        <div className="song-search-input-group">
+          <input
+            type="text"
+            className="song-search-input"
+            placeholder="Enter song name (e.g., Yesterday)"
+            value={songName}
+            onChange={(e) => setSongName(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter') fetchSongChords();
+            }}
+            disabled={isFetchingSong}
+          />
+          <button
+            className="control-btn song-search-btn"
+            onClick={fetchSongChords}
+            disabled={isFetchingSong || !songName.trim()}
+          >
+            {isFetchingSong ? 'Loading...' : 'Get Chords'}
+          </button>
+        </div>
+        {songError && <div className="song-search-error">{songError}</div>}
       </div>
 
       <div className="tracks-container">
